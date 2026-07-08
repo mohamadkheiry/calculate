@@ -1,0 +1,548 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0c0e1a 0%, #1a1040 50%, #0d1b2a 100%);
+    overflow: hidden;
+}
+
+/* ===== Animated Background Particles ===== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.2), transparent),
+        radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(2px 2px at 80% 90%, rgba(255,255,255,0.2), transparent),
+        radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 70% 50%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.2), transparent),
+        radial-gradient(2px 2px at 50% 50%, rgba(255,255,255,0.3), transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* ===== Calculator Wrapper ===== */
+.calculator-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Calculator Body ===== */
+.calculator {
+    width: 380px;
+    background: rgba(20, 20, 40, 0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(100, 100, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.calculator:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== Display ===== */
+.display-container {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+}
+
+.display-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(100, 150, 255, 0.3), transparent);
+}
+
+.history-display {
+    font-size: 14px;
+    color: rgba(180, 180, 220, 0.6);
+    text-align: left;
+    direction: ltr;
+    min-height: 20px;
+    margin-bottom: 8px;
+    font-weight: 300;
+}
+
+.expression-display {
+    font-size: 16px;
+    color: rgba(180, 180, 220, 0.8);
+    text-align: left;
+    direction: ltr;
+    min-height: 24px;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    font-weight: 300;
+}
+
+.result-display {
+    font-size: 42px;
+    color: #ffffff;
+    text-align: left;
+    direction: ltr;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    transition: all 0.2s ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-display.computing {
+    color: rgba(150, 200, 255, 0.8);
+}
+
+/* ===== Mode Toggle ===== */
+.mode-toggle {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(180, 180, 220, 0.6);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.mode-btn.active {
+    background: rgba(100, 120, 255, 0.25);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(100, 120, 255, 0.2);
+}
+
+.mode-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(200, 200, 240, 0.8);
+}
+
+/* ===== Hidden Scientific Buttons ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== Scientific Buttons ===== */
+.scientific-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.scientific-buttons .btn {
+    padding: 10px 4px;
+    font-size: 13px;
+    border-radius: 10px;
+    background: rgba(60, 50, 120, 0.3);
+    color: rgba(200, 180, 255, 0.9);
+    border: 1px solid rgba(100, 80, 200, 0.15);
+}
+
+.scientific-buttons .btn:hover {
+    background: rgba(80, 60, 160, 0.4);
+    border-color: rgba(120, 100, 255, 0.3);
+}
+
+/* ===== Button Grid ===== */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    flex: 1;
+    padding: 18px 8px;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    font-weight: 400;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn:active::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* Number buttons */
+.btn.number {
+    background: rgba(40, 40, 65, 0.7);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn.number:hover {
+    background: rgba(55, 55, 85, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn.number:active {
+    background: rgba(65, 65, 100, 0.8);
+    transform: scale(0.97);
+}
+
+/* Operator buttons */
+.btn.operator {
+    background: linear-gradient(145deg, rgba(80, 60, 180, 0.5), rgba(60, 40, 160, 0.4));
+    color: #c4b5fd;
+    border: 1px solid rgba(120, 100, 255, 0.15);
+}
+
+.btn.operator:hover {
+    background: linear-gradient(145deg, rgba(100, 80, 200, 0.6), rgba(80, 60, 180, 0.5));
+    border-color: rgba(140, 120, 255, 0.3);
+}
+
+.btn.operator:active {
+    background: linear-gradient(145deg, rgba(120, 100, 220, 0.6), rgba(100, 80, 200, 0.5));
+    transform: scale(0.97);
+}
+
+/* Function buttons (AC, CE, ⌫) */
+.btn.function {
+    background: rgba(255, 60, 60, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(255, 80, 80, 0.1);
+}
+
+.btn.function:hover {
+    background: rgba(255, 80, 80, 0.25);
+    border-color: rgba(255, 100, 100, 0.2);
+}
+
+.btn.function:active {
+    background: rgba(255, 100, 100, 0.3);
+    transform: scale(0.97);
+}
+
+/* Equals button */
+.btn.equals {
+    background: linear-gradient(145deg, #6366f1, #4f46e5);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn.equals:hover {
+    background: linear-gradient(145deg, #7c7ff7, #6366f1);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn.equals:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+
+/* Memory buttons */
+.memory-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.btn.memory {
+    padding: 10px 4px;
+    font-size: 12px;
+    border-radius: 10px;
+    background: rgba(40, 40, 60, 0.5);
+    color: rgba(160, 160, 200, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.btn.memory:hover {
+    background: rgba(60, 60, 80, 0.6);
+    color: rgba(200, 200, 240, 0.9);
+}
+
+.btn.memory:active {
+    background: rgba(80, 80, 100, 0.6);
+    transform: scale(0.95);
+}
+
+/* ===== History Panel ===== */
+.history-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 15, 30, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.history-panel.open {
+    transform: translateX(0);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.history-header span {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.close-history {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: rgba(200, 200, 240, 0.7);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.close-history:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.history-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(100, 100, 255, 0.15);
+}
+
+.history-expression {
+    font-size: 13px;
+    color: rgba(180, 180, 220, 0.6);
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 4px;
+}
+
+.history-result {
+    font-size: 20px;
+    color: #ffffff;
+    direction: ltr;
+    text-align: left;
+    font-weight: 300;
+}
+
+.clear-history {
+    padding: 10px;
+    background: rgba(255, 60, 60, 0.1);
+    border: 1px solid rgba(255, 80, 80, 0.1);
+    color: #f87171;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.clear-history:hover {
+    background: rgba(255, 80, 80, 0.2);
+}
+
+/* ===== History Toggle Button ===== */
+.history-toggle {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 40, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(180, 180, 220, 0.6);
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.history-toggle:hover {
+    background: rgba(30, 30, 50, 0.9);
+    color: #fff;
+    border-color: rgba(100, 100, 255, 0.2);
+}
+
+/* ===== Scrollbar ===== */
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(100, 100, 255, 0.3);
+    border-radius: 2px;
+}
+
+/* ===== Animations ===== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.history-item {
+    animation: slideIn 0.2s ease forwards;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 420px) {
+    .calculator {
+        width: 340px;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .result-display {
+        font-size: 36px;
+    }
+
+    .btn {
+        padding: 15px 6px;
+        font-size: 18px;
+    }
+
+    .scientific-buttons .btn {
+        padding: 8px 3px;
+        font-size: 12px;
+    }
+
+    .memory-buttons .btn {
+        padding: 8px 3px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .calculator {
+        width: 300px;
+        padding: 14px;
+    }
+
+    .result-display {
+        font-size: 30px;
+    }
+
+    .btn {
+        padding: 13px 4px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .row {
+        gap: 6px;
+    }
+
+    .buttons {
+        gap: 6px;
+    }
+}
